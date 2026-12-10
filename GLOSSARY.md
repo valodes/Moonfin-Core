@@ -31,3 +31,15 @@ _Avoid_: Splash screen, écran de démarrage
 **Profile Selector**:
 Grille de sélection d'avatars utilisateurs présentée à la fin de la **Boot Sequence** pour basculer sur le compte approprié.
 _Avoid_: Choix utilisateur, switch profile
+
+**Top 10 Row**:
+Carrousel de recommandations affichant une numérotation ordonnée géante (de 1 à 10) décalée sur le flanc gauche de chaque affiche.
+_Avoid_: Rangée populaire, classement, top row
+
+**Anime Audio Rule**:
+Politique de sélection automatique forçant la piste audio japonaise et les sous-titres français spécifiquement pour les œuvres du genre anime.
+_Avoid_: Préférence globale, langue forcée
+
+**Filler Guard**:
+Mécanisme de classification marquant les épisodes hors-série pour distinguer le contenu canonique et permettre le saut direct vers le prochain épisode canon.
+_Avoid_: Skip filler, filtre hors-série

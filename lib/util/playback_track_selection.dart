@@ -33,6 +33,7 @@ int? selectPlaybackAudioIndex({
   required UserPreferences prefs,
   String? seriesId,
   String? originalLanguage,
+  bool isAnime = false,
   SessionTrackChoices session = const SessionTrackChoices(),
 }) {
   final explicitIndex = session.explicitAudioIndex;
@@ -52,11 +53,14 @@ int? selectPlaybackAudioIndex({
     }
   }
 
+  final effectivePrefAudio = isAnime
+      ? 'jpn'
+      : (session.audioLanguage ??
+          (prefs.get(UserPreferences.defaultAudioLanguage) as String? ?? 'auto'));
+
   return computeEffectiveAudioIndex(
     audioStreams: audioStreams,
-    preferredAudioLanguage:
-        session.audioLanguage ??
-        (prefs.get(UserPreferences.defaultAudioLanguage) as String? ?? 'auto'),
+    preferredAudioLanguage: effectivePrefAudio,
     fallbackAudioLanguage:
         prefs.get(UserPreferences.fallbackAudioLanguage) as String? ?? '',
     preferDefaultAudioTrack:
@@ -79,6 +83,7 @@ int? selectPlaybackSubtitleIndex({
   required UserPreferences prefs,
   String? seriesId,
   String? originalLanguage,
+  bool isAnime = false,
   SessionTrackChoices session = const SessionTrackChoices(),
 }) {
   final seriesSubPref = seriesId != null && seriesId.isNotEmpty
@@ -98,6 +103,7 @@ int? selectPlaybackSubtitleIndex({
     prefs: prefs,
     seriesId: seriesId,
     originalLanguage: originalLanguage,
+    isAnime: isAnime,
     session: session,
   );
 
@@ -109,9 +115,11 @@ int? selectPlaybackSubtitleIndex({
       ? activeAudioStream['Language'] as String?
       : null;
 
-  var subtitleMode = session.subtitleEnabled == false
-      ? SubtitleMode.none
-      : prefs.get(UserPreferences.subtitleMode);
+  var subtitleMode = isAnime
+      ? SubtitleMode.always
+      : (session.subtitleEnabled == false
+          ? SubtitleMode.none
+          : prefs.get(UserPreferences.subtitleMode));
 
   var preferredLanguage = session.subtitleLanguage;
   // No track in this episode carries the remembered one, so fall back to its
@@ -124,8 +132,9 @@ int? selectPlaybackSubtitleIndex({
     }
   }
 
-  preferredLanguage ??=
-      (prefs.get(UserPreferences.defaultSubtitleLanguage) as String? ?? '');
+  preferredLanguage ??= isAnime
+      ? 'fra'
+      : (prefs.get(UserPreferences.defaultSubtitleLanguage) as String? ?? '');
 
   return _rankSubtitles(
     subtitleStreams: subtitleStreams,

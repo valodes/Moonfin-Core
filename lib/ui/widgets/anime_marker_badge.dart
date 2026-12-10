@@ -145,30 +145,31 @@ class _AnimeMarkerBadgeState extends State<AnimeMarkerBadge> {
       return widget.leading ?? const SizedBox.shrink();
     }
 
+    final isFr = l10n.localeName.startsWith('fr');
     final pills = <Widget>[
       if (marker.kind case final kind?)
         switch (kind) {
           AnimeEpisodeKind.filler => _Pill(
-            label: l10n.animeMarkerFiller,
+            label: isFr ? 'Hors-série' : l10n.animeMarkerFiller,
             color: const Color(0xFFE53935),
             scale: scale,
             filled: widget.filled,
           ),
           AnimeEpisodeKind.mixed => _Pill(
-            label: l10n.animeMarkerMixed,
+            label: isFr ? 'Mixte' : l10n.animeMarkerMixed,
             color: const Color(0xFFD29922),
             scale: scale,
             filled: widget.filled,
           ),
           AnimeEpisodeKind.animeCanon => _Pill(
-            label: l10n.animeMarkerAnimeCanon,
+            label: isFr ? 'Canon Anime' : l10n.animeMarkerAnimeCanon,
             color: const Color(0xFF3FB950),
             scale: scale,
             filled: widget.filled,
           ),
           AnimeEpisodeKind.mangaCanon => _Pill(
-            label: l10n.animeMarkerMangaCanon,
-            color: const Color(0xFF58A6FF),
+            label: isFr ? 'Canon Manga' : l10n.animeMarkerMangaCanon,
+            color: const Color(0xFF22C55E),
             scale: scale,
             filled: widget.filled,
           ),
@@ -206,25 +207,32 @@ Widget animeAudioPill(
   final short =
       GetIt.instance<AnimeMarkerRepository>().labelStyle ==
       AnimeAudioLabelStyle.short;
+  final isFr = l10n.localeName.startsWith('fr');
 
   return switch (audio) {
     AnimeAudioKind.subbed => _Pill(
-      label: short ? l10n.animeMarkerSubbedShort : l10n.animeMarkerSubbed,
-      color: const Color(0xFF1F6FEB),
+      label: isFr
+          ? 'VOSTFR'
+          : (short ? l10n.animeMarkerSubbedShort : l10n.animeMarkerSubbed),
+      color: const Color(0xFFF47521), // Crunchyroll Orange
       scale: scale,
       filled: filled,
     ),
     AnimeAudioKind.dubbed => _Pill(
-      label: short ? l10n.animeMarkerDubbedShort : l10n.animeMarkerDubbed,
+      label: isFr
+          ? 'VF'
+          : (short ? l10n.animeMarkerDubbedShort : l10n.animeMarkerDubbed),
       color: const Color(0xFF238636),
       scale: scale,
       filled: filled,
     ),
     AnimeAudioKind.subbedAndDubbed => _Pill(
-      label: short
-          ? l10n.animeMarkerSubbedAndDubbedShort
-          : l10n.animeMarkerSubbedAndDubbed,
-      color: const Color(0xFF8957E5),
+      label: isFr
+          ? 'VF / VOSTFR'
+          : (short
+              ? l10n.animeMarkerSubbedAndDubbedShort
+              : l10n.animeMarkerSubbedAndDubbed),
+      color: const Color(0xFFE50914), // Netflix Red / Vibrant accent
       scale: scale,
       filled: filled,
     ),

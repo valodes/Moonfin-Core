@@ -92,6 +92,17 @@ String? _currentOriginalLanguage(PlaybackManager manager) {
   return currentItem is AggregatedItem ? currentItem.originalLanguage : null;
 }
 
+bool _currentIsAnime(PlaybackManager manager) {
+  final currentItem = manager.queueService.currentItem;
+  if (currentItem is! AggregatedItem) return false;
+  final orig = currentItem.originalLanguage?.toLowerCase() ?? '';
+  if (orig == 'jpn' || orig == 'ja' || orig == 'japanese') return true;
+  return currentItem.genres.any((g) {
+    final lower = g.toLowerCase();
+    return lower == 'anime' || lower == 'animation';
+  });
+}
+
 /// The audio picked for the item about to play only counts for its subtitles.
 /// The audio selector is handed that pick directly.
 SessionTrackChoices _sessionTrackChoices(
@@ -699,6 +710,7 @@ void registerPlaybackModule() {
       prefs: prefs,
       seriesId: _currentSeriesId(manager),
       originalLanguage: _currentOriginalLanguage(manager),
+      isAnime: _currentIsAnime(manager),
       session: _sessionTrackChoices(manager, includeExplicitAudio: false),
     );
   };
@@ -713,6 +725,7 @@ void registerPlaybackModule() {
       prefs: prefs,
       seriesId: _currentSeriesId(manager),
       originalLanguage: _currentOriginalLanguage(manager),
+      isAnime: _currentIsAnime(manager),
       session: _sessionTrackChoices(manager, includeExplicitAudio: true),
     );
   };

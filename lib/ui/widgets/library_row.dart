@@ -7,6 +7,7 @@ import '../../preference/user_preferences.dart';
 import '../../util/platform_detection.dart';
 import 'horizontal_scroll_section.dart';
 import 'media_card.dart';
+import 'top_ten_badge.dart';
 
 class LibraryRow extends StatefulWidget {
   final String title;
@@ -52,6 +53,11 @@ class _LibraryRowState extends State<LibraryRow> {
         ? MediaCard.focusGap(130.0 * desktopScale, minimum: 12.0 * desktopScale)
         : (12.0 * desktopScale);
     final topPadding = (5.0 * desktopScale) + upwardGrowth;
+    final isTopTen = ThemeRegistry.active.id == 'netflix' &&
+        (widget.title.toLowerCase().contains('top') ||
+            widget.title.toLowerCase().contains('tendance') ||
+            widget.title.toLowerCase().contains('trending'));
+
     return HorizontalScrollSection(
       title: widget.title,
       scrollController: widget.scrollController,
@@ -97,7 +103,13 @@ class _LibraryRowState extends State<LibraryRow> {
                     itemCount: widget.children.length,
                     separatorBuilder: (_, _) =>
                         SizedBox(width: itemSpacing),
-                    itemBuilder: (_, i) => widget.children[i],
+                    itemBuilder: (_, i) {
+                      final child = widget.children[i];
+                      if (isTopTen && i < 10) {
+                        return TopTenBadge(rank: i + 1, child: child);
+                      }
+                      return child;
+                    },
                   )
                 : Center(
                     child: Text(

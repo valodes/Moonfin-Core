@@ -2172,6 +2172,17 @@ class UserPreferences extends ChangeNotifier {
     values: VisualThemeId.values,
   );
 
+  static final startupSoundMode = EnumPreference(
+    key: 'pref_startup_sound_mode',
+    defaultValue: StartupSoundMode.tudum,
+    values: StartupSoundMode.values,
+  );
+
+  static final customStartupSoundPath = StringPreference(
+    key: 'pref_custom_startup_sound_path',
+    defaultValue: '',
+  );
+
   static final interfaceStyle = EnumPreference(
     key: 'pref_interface_style',
     defaultValue: InterfaceStyle.automatic,
@@ -3883,7 +3894,7 @@ class UserPreferences extends ChangeNotifier {
 
   static final mediaBarTrailerPreview = Preference(
     key: 'mediaBarTrailerPreview',
-    defaultValue: false,
+    defaultValue: true,
   );
 
   static final mediaBarTrailerAudio = Preference(

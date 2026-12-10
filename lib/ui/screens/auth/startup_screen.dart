@@ -11,6 +11,8 @@ import '../../../auth/repositories/session_repository.dart';
 import '../../../auth/store/authentication_preferences.dart';
 import '../../../auth/store/credential_store.dart';
 import '../../../data/services/connectivity_service.dart';
+import '../../../data/services/theme_audio_player.dart';
+import '../../../preference/user_preferences.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../util/pin_code_util.dart';
 import '../../../preference/preference_constants.dart';
@@ -51,7 +53,30 @@ class _StartupScreenState extends State<StartupScreen>
       curve: Curves.easeIn,
     );
     _fadeController.forward();
+    _playStartupSound();
     _initialize();
+  }
+
+  Future<void> _playStartupSound() async {
+    try {
+      if (!GetIt.instance.isRegistered<UserPreferences>()) return;
+      final prefs = GetIt.instance<UserPreferences>();
+      final mode = prefs.get(UserPreferences.startupSoundMode);
+      if (mode == StartupSoundMode.silent) return;
+
+      final player = ThemeAudioPlayer.create();
+      await player.setVolume(100);
+
+      var soundUrl = 'asset://assets/audio/tudum.wav';
+      if (mode == StartupSoundMode.custom) {
+        final customPath = prefs.get(UserPreferences.customStartupSoundPath);
+        if (customPath.isNotEmpty) {
+          soundUrl = customPath;
+        }
+      }
+
+      await player.open(soundUrl);
+    } catch (_) {}
   }
 
   @override

@@ -133,7 +133,7 @@ class _MediaBarState extends State<MediaBar>
     with WidgetsBindingObserver
     implements AudioOwnable {
   static const _openTimeout = Duration(seconds: 10);
-  static const _previewRevealDelay = Duration(seconds: 3);
+  static const _previewRevealDelay = Duration(milliseconds: 1500);
   static const _trailerPrepareDebounce = Duration(milliseconds: 500);
   static const _trailerResolveTimeout = Duration(seconds: 10);
   static const _trailerReadyTimeout = Duration(seconds: 5);

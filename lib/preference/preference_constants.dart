@@ -399,6 +399,12 @@ enum AppTheme {
       _colorValue ?? ThemeRegistry.active.borders.focusBorder.color.toARGB32();
 }
 
+enum StartupSoundMode {
+  tudum,
+  silent,
+  custom,
+}
+
 enum VisualThemeId {
   netflix,
   moonfin,
