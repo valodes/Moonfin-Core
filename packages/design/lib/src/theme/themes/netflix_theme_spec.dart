@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../app_colors.dart';
 import '../theme_spec.dart';
 
 const netflixThemeSpec = ThemeSpec(
