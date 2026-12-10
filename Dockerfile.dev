@@ -2,7 +2,10 @@ FROM ghcr.io/cirruslabs/flutter:latest
 
 WORKDIR /app
 
-RUN flutter config --enable-web && \
+RUN git -C /sdks/flutter fetch --tags && \
+    git -C /sdks/flutter checkout 3.47.9 && \
+    flutter precache && \
+    flutter config --enable-web && \
     yes | flutter doctor --android-licenses 2>/dev/null || true
 
 EXPOSE 8080
