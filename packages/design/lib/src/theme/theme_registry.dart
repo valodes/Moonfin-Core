@@ -4,6 +4,7 @@ import 'oled_derivation.dart';
 import 'oled_tuning.dart';
 import 'theme_spec.dart';
 import 'themes/moonfin_theme_spec.dart';
+import 'themes/netflix_theme_spec.dart';
 import 'themes/neon_pulse_theme_spec.dart';
 import 'themes/glass_theme_spec.dart';
 import 'themes/eightbit_hero_theme_spec.dart';
@@ -11,6 +12,7 @@ import 'themes/eightbit_hero_theme_spec.dart';
 class ThemeRegistry {
   const ThemeRegistry._();
 
+  static const String netflixId = 'netflix';
   static const String moonfinId = 'moonfin';
   static const String neonPulseId = 'neon_pulse';
   static const String glassId = 'glass';
@@ -18,6 +20,7 @@ class ThemeRegistry {
 
   /// IDs that are bundled with the app and cannot be removed.
   static const Set<String> builtInIds = {
+    netflixId,
     moonfinId,
     neonPulseId,
     glassId,
@@ -25,6 +28,7 @@ class ThemeRegistry {
   };
 
   static const Map<String, ThemeSpec> _builtIns = {
+    netflixId: netflixThemeSpec,
     moonfinId: moonfinThemeSpec,
     neonPulseId: neonPulseThemeSpec,
     glassId: glassThemeSpec,
@@ -52,18 +56,18 @@ class ThemeRegistry {
       };
 
   /// The theme the user picked, before OLED Mode is layered on.
-  static ThemeSpec _base = moonfinThemeSpec;
+  static ThemeSpec _base = netflixThemeSpec;
   static OledTuning _oled = OledTuning.off;
 
   /// [_base] with [_oled] applied. Memoized rather than derived per read:
   /// `AppColorScheme` proxies this getter on every colour lookup, so deriving
   /// lazily would allocate `Color`s in the paint path.
-  static ThemeSpec _active = moonfinThemeSpec;
+  static ThemeSpec _active = netflixThemeSpec;
 
   static ThemeSpec get active => _active;
 
   static void setActiveById(String id) {
-    _base = availableThemes[id] ?? moonfinThemeSpec;
+    _base = availableThemes[id] ?? netflixThemeSpec;
     _recompute();
   }
 
@@ -82,7 +86,7 @@ class ThemeRegistry {
   static void _recompute() => _active = applyOled(_base, _oled);
 
   static ThemeSpec resolveById(String id) {
-    return availableThemes[id] ?? moonfinThemeSpec;
+    return availableThemes[id] ?? netflixThemeSpec;
   }
 
   /// Register or replace a plugin-supplied theme. Built-in IDs are reserved

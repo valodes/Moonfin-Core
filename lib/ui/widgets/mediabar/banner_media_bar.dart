@@ -327,6 +327,19 @@ class _BannerMediaBarState extends State<BannerMediaBar> {
                         ),
                       ),
                     ),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: const [0.45, 1.0],
+                          colors: [
+                            Colors.transparent,
+                            AppColorScheme.background,
+                          ],
+                        ),
+                      ),
+                    ),
                     Positioned(
                       // Leaves room for the previous arrow.
                       left: showArrows ? 72 : 20,
@@ -479,6 +492,74 @@ class _BannerMediaBarState extends State<BannerMediaBar> {
             ),
             showLabels: false,
             showBadges: false,
+          ),
+        ],
+        if (item.overview != null &&
+            item.overview!.trim().isNotEmpty &&
+            !PlatformDetection.useMobileUi) ...[
+          const SizedBox(height: 8),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 550),
+            child: Text(
+              item.overview!,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: AppColorScheme.onSurface.withValues(alpha: 0.9),
+                shadows: shadows,
+              ),
+            ),
+          ),
+        ],
+        if (ThemeRegistry.active.id == 'netflix') ...[
+          const SizedBox(height: 12),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ElevatedButton.icon(
+                onPressed: () => widget.onPlay(item),
+                icon: const Icon(Icons.play_arrow, color: Colors.black, size: 22),
+                label: const Text(
+                  'Lecture',
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: Colors.black,
+                  elevation: 2,
+                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              OutlinedButton.icon(
+                onPressed: () => widget.onOpen(item),
+                icon: const Icon(Icons.info_outline, color: Colors.white, size: 20),
+                label: const Text(
+                  'Plus d\'infos',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
+                ),
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: const Color(0x66505050),
+                  foregroundColor: Colors.white,
+                  side: BorderSide.none,
+                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ],

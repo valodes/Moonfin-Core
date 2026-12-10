@@ -45,6 +45,7 @@ class AppThemeController extends ChangeNotifier {
 
   static String builtInThemeIdFor(VisualThemeId id) {
     return switch (id) {
+      VisualThemeId.netflix => ThemeRegistry.netflixId,
       VisualThemeId.moonfin => ThemeRegistry.moonfinId,
       VisualThemeId.neonPulse => ThemeRegistry.neonPulseId,
       VisualThemeId.glass => ThemeRegistry.glassId,
@@ -54,6 +55,7 @@ class AppThemeController extends ChangeNotifier {
 
   static VisualThemeId? _builtInThemeForId(String id) {
     return switch (id) {
+      ThemeRegistry.netflixId => VisualThemeId.netflix,
       ThemeRegistry.moonfinId => VisualThemeId.moonfin,
       ThemeRegistry.neonPulseId => VisualThemeId.neonPulse,
       ThemeRegistry.glassId => VisualThemeId.glass,
@@ -64,6 +66,7 @@ class AppThemeController extends ChangeNotifier {
 
   static AppTheme _defaultFocusColorForTheme(VisualThemeId themeId) {
     return switch (themeId) {
+      VisualThemeId.netflix => AppTheme.netflixRed,
       VisualThemeId.moonfin => AppTheme.moonfinCyan,
       VisualThemeId.neonPulse => AppTheme.neonPulseMagenta,
       VisualThemeId.glass => AppTheme.white,

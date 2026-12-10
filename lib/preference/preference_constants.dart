@@ -387,6 +387,7 @@ enum AppTheme {
   darkGreen(0xFF006400),
   slate(0xFF708090),
   indigo(0xFF4B0082),
+  netflixRed(0xFFE50914),
   moonfinCyan(0xFF00A4DC),
   neonPulseMagenta(0xFFFF2E92),
   eightBitGold(0xFFFFCD75);
@@ -399,6 +400,7 @@ enum AppTheme {
 }
 
 enum VisualThemeId {
+  netflix,
   moonfin,
   neonPulse,
   glass,

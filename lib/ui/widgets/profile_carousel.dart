@@ -94,36 +94,64 @@ class ProfileAvatar extends StatelessWidget {
               );
         // The name is always shown or labeled beside it, so the initial would
         // only be read out twice.
+        final isNetflix = ThemeRegistry.active.id == 'netflix';
+        final borderRadius = isNetflix ? BorderRadius.circular(8) : null;
+
         return ExcludeSemantics(
           child: SizedBox.expand(
             child: Stack(
               clipBehavior: Clip.none,
               children: [
                 Positioned.fill(
-                  child: ClipOval(
-                    child: UserAvatarImage(
-                      url: entry.avatarUrl,
-                      size: decodeSize,
-                      fallback: fallback,
-                    ),
-                  ),
+                  child: isNetflix
+                      ? ClipRRect(
+                          borderRadius: borderRadius!,
+                          child: UserAvatarImage(
+                            url: entry.avatarUrl,
+                            size: decodeSize,
+                            fallback: fallback,
+                          ),
+                        )
+                      : ClipOval(
+                          child: UserAvatarImage(
+                            url: entry.avatarUrl,
+                            size: decodeSize,
+                            fallback: fallback,
+                          ),
+                        ),
                 ),
                 if (entry.pictureBusy)
                   Positioned.fill(
-                    child: ClipOval(
-                      child: ColoredBox(
-                        color: Colors.black.withValues(alpha: 0.45),
-                        child: Center(
-                          child: SizedBox.square(
-                            dimension: size * 0.3,
-                            child: const CircularProgressIndicator(
-                              color: Colors.white,
-                              strokeWidth: 3,
+                    child: isNetflix
+                        ? ClipRRect(
+                            borderRadius: borderRadius!,
+                            child: ColoredBox(
+                              color: Colors.black.withValues(alpha: 0.45),
+                              child: Center(
+                                child: SizedBox.square(
+                                  dimension: size * 0.3,
+                                  child: const CircularProgressIndicator(
+                                    color: Colors.white,
+                                    strokeWidth: 3,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          )
+                        : ClipOval(
+                            child: ColoredBox(
+                              color: Colors.black.withValues(alpha: 0.45),
+                              child: Center(
+                                child: SizedBox.square(
+                                  dimension: size * 0.3,
+                                  child: const CircularProgressIndicator(
+                                    color: Colors.white,
+                                    strokeWidth: 3,
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
-                        ),
-                      ),
-                    ),
                   ),
                 if (ringColor != null)
                   Positioned(
@@ -133,10 +161,15 @@ class ProfileAvatar extends StatelessWidget {
                     bottom: -2 * ring,
                     child: IgnorePointer(
                       child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(color: ringColor!, width: ring),
-                        ),
+                        decoration: isNetflix
+                            ? BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(color: ringColor!, width: ring),
+                              )
+                            : BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(color: ringColor!, width: ring),
+                              ),
                       ),
                     ),
                   ),

@@ -688,6 +688,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
       for (final theme in VisualThemeId.values)
         _SetupOption(
           label: switch (theme) {
+            VisualThemeId.netflix => 'Netflix',
             VisualThemeId.moonfin => l10n.themeMoonfin,
             VisualThemeId.neonPulse => l10n.themeNeonPulse,
             VisualThemeId.glass => l10n.themeGlass,

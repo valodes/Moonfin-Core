@@ -398,9 +398,13 @@ class _ServerScreenState extends State<ServerScreen> {
                       Text(
                         l10n.whosWatching,
                         style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w500,
-                          color: AppColorScheme.onSurface.withValues(alpha: 0.7),
+                          fontSize: ThemeRegistry.active.id == 'netflix' ? 32 : 20,
+                          fontWeight: ThemeRegistry.active.id == 'netflix'
+                              ? FontWeight.w600
+                              : FontWeight.w500,
+                          color: ThemeRegistry.active.id == 'netflix'
+                              ? Colors.white
+                              : AppColorScheme.onSurface.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: 32),

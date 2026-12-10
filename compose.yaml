@@ -1,0 +1,29 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: moonfin-web-dev
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+      - flutter-pub-cache:/root/.pub-cache
+    environment:
+      - FLUTTER_WEB_PORT=8080
+    command: flutter run -d web-server --web-port=8080 --web-hostname=0.0.0.0
+
+  builder:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: moonfin-builder
+    volumes:
+      - .:/app
+      - flutter-pub-cache:/root/.pub-cache
+      - flutter-gradle-cache:/root/.gradle
+    command: flutter build apk --release
+
+volumes:
+  flutter-pub-cache:
+  flutter-gradle-cache:
